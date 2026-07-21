@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LMS Web | Training Center</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --primary: #1d4ed8;
+            --accent: #0f766e;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #dbe4f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #163f8c, #0f766e);
+            color: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+        }
+
+        .hero h1 {
+            margin: 0 0 8px 0;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .login-card,
+        .panel,
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+
+        .config-card {
+            margin-top: 18px;
+            padding: 20px;
+        }
+
+        .login-card {
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .login-card h2,
+        .panel h2 {
+            margin-top: 0;
+        }
+
+        .login-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 1rem;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+        }
+
+        button.secondary {
+            background: #e0f2fe;
+            color: #0f172a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .card {
+            padding: 18px;
+        }
+
+        .card .label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .panel {
+            padding: 18px;
+            margin-top: 16px;
+        }
+
+        .course-list,
+        .progress-list,
+        .schedule-list,
+        .admin-list,
+        .detail-list,
+        .roster-list,
+        .material-list,
+        .teaching-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .course-item,
+        .progress-item,
+        .schedule-item,
+        .admin-item,
+        .detail-item,
+        .roster-item,
+        .material-item,
+        .teaching-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            background: #f8fbff;
+        }
+
+        .course-item small,
+        .progress-item small,
+        .schedule-item small,
+        .admin-item small {
+            color: var(--muted);
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: var(--primary);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .status {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .welcome {
+            margin-top: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .progress-bar {
+            margin-top: 8px;
+            width: 100%;
+            height: 10px;
+            background: #dbeafe;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(135deg, #1d4ed8, #0f766e);
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <h1>LMS Web</h1>
+            <p>Training center portal powered by Moodle LMS as the backend.</p>
+
+            <div class="toolbar">
+                <button onclick="loadDashboard()">Load training dashboard</button>
+                <button class="secondary" onclick="loadDemoData()">Show demo data</button>
+            </div>
+        </section>
+
+        <section class="panel config-card">
+            <h2>Moodle API configuration</h2>
+            <form id="configForm">
+                <div class="login-grid">
+                    <div>
+                        <label for="moodleUrl">Moodle REST URL</label>
+                        <input id="moodleUrl" type="url" placeholder="http://localhost/moodle/webservice/rest/server.php" required />
+                    </div>
+                    <div>
+                        <label for="moodleToken">Moodle token</label>
+                        <input id="moodleToken" type="password" placeholder="Paste your Moodle web service token" required />
+                    </div>
+                    <div>
+                        <button type="submit">Save Moodle config</button>
+                    </div>
+                </div>
+            </form>
+            <div class="status" id="configStatus">Configure the Moodle API to connect the portal to a live LMS backend.</div>
+        </section>
+
+        <section class="login-card">
+            <h2>Training Center Login</h2>
+            <form id="loginForm">
+                <div class="login-grid">
+                    <div>
+                        <label for="username">Name</label>
+                        <input id="username" type="text" placeholder="Enter your name" required />
+                    </div>
+                    <div>
+                        <label for="role">Role</label>
+                        <select id="role">
+                            <option value="learner">Learner</option>
+                            <option value="trainer">Trainer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit">Enter portal</button>
+                    </div>
+                </div>
+            </form>
+            <div class="welcome" id="welcomeText">Please sign in to access your training dashboard.</div>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <div class="label">Available courses</div>
+                <div class="value" id="courseCount">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Active learners</div>
+                <div class="value" id="learnerCount">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Completion rate</div>
+                <div class="value" id="completionRate">0%</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Registration</h2>
+            <form id="registerForm">
+                <div class="login-grid">
+                    <div>
+                        <label for="regName">Full name</label>
+                        <input id="regName" type="text" placeholder="Enter learner name" required />
+                    </div>
+                    <div>
+                        <label for="regEmail">Email</label>
+                        <input id="regEmail" type="email" placeholder="name@example.com" required />
+                    </div>
+                    <div>
+                        <label for="regRole">Role</label>
+                        <select id="regRole">
+                            <option value="learner">Learner</option>
+                            <option value="trainer">Trainer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit">Register user</button>
+                    </div>
+                </div>
+            </form>
+            <div class="status" id="registerStatus">New training users can be registered here.</div>
+            <ul id="userRoster" class="roster-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Course management</h2>
+            <form id="courseForm">
+                <div class="login-grid">
+                    <div>
+                        <label for="courseTitle">Course title</label>
+                        <input id="courseTitle" type="text" placeholder="New course" required />
+                    </div>
+                    <div>
+                        <label for="courseShortname">Short name</label>
+                        <input id="courseShortname" type="text" placeholder="COURSE-001" required />
+                    </div>
+                    <div>
+                        <label for="courseCategory">Category</label>
+                        <input id="courseCategory" type="text" placeholder="Training" required />
+                    </div>
+                    <div>
+                        <button type="submit">Add course</button>
+                    </div>
+                </div>
+            </form>
+            <div class="status" id="courseStatus">Courses can be created here and visible in the LMS portal.</div>
+            <ul id="courseRoster" class="roster-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Training Courses</h2>
+            <ul id="courses" class="course-list"></ul>
+            <div class="status" id="statusText">Ready to connect to Moodle.</div>
+        </section>
+
+        <section class="panel">
+            <h2>Selected course details</h2>
+            <ul id="courseDetails" class="detail-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Add course material</h2>
+            <form id="materialForm">
+                <div class="login-grid">
+                    <div>
+                        <label for="materialCourse">Course</label>
+                        <select id="materialCourse"></select>
+                    </div>
+                    <div>
+                        <label for="materialTitle">Material title</label>
+                        <input id="materialTitle" type="text" placeholder="Slides, workbook, PDF" required />
+                    </div>
+                    <div>
+                        <label for="materialType">Material type</label>
+                        <select id="materialType">
+                            <option value="PDF">PDF</option>
+                            <option value="Video">Video</option>
+                            <option value="Document">Document</option>
+                            <option value="Assignment">Assignment</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit">Add material</button>
+                    </div>
+                </div>
+            </form>
+            <div class="status" id="materialStatus">Add training resources to the selected course.</div>
+            <ul id="materialList" class="material-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Teaching workflow</h2>
+            <form id="teachingForm">
+                <div class="login-grid">
+                    <div>
+                        <label for="teachingCourse">Course</label>
+                        <select id="teachingCourse"></select>
+                    </div>
+                    <div>
+                        <label for="teachingTopic">Teaching topic</label>
+                        <input id="teachingTopic" type="text" placeholder="Lesson topic" required />
+                    </div>
+                    <div>
+                        <label for="teachingNote">Teaching note</label>
+                        <input id="teachingNote" type="text" placeholder="Session objective" required />
+                    </div>
+                    <div>
+                        <button type="submit">Save teaching session</button>
+                    </div>
+                </div>
+            </form>
+            <div class="status" id="teachingStatus">Create sessions for delivering training.</div>
+            <ul id="teachingSessions" class="teaching-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Your learning path</h2>
+            <ul id="progress" class="progress-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Upcoming sessions</h2>
+            <ul id="schedule" class="schedule-list"></ul>
+        </section>
+
+        <section class="panel" id="adminPanel">
+            <h2>Admin actions</h2>
+            <ul id="adminActions" class="admin-list"></ul>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
